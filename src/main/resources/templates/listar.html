@@ -1,0 +1,122 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${Titulo}"></title>
+</head>
+<div id="contenido">
+	<div id="contenido">
+		<div class="card card-primary card-outline mb-4">
+			<div class="card">
+				<div class="card-header">
+					Lisdado de Operaciones DB
+				</div>
+
+				<div class="card-header">
+					<div class="col-2">
+						<a class="btn btn-success btn-sm text-white" onclick="cargarVista('/create')" role="button"><i
+								class="bi bi-plus-square"></i>
+					</div>
+					<div class="col-2">
+					</div>
+					<div class="col-8">
+					</div>
+				</div>
+
+				<div class="card body">
+					<table class="table table-hover table-bordered table-sm">
+						<thead>
+							<tr>
+								<th>
+									<center>
+										<strong>
+											Id
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Descripcion
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Codigo
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Cantidad
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Importe
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Igv
+										</strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong>
+											Total
+										</strong>
+									</center>
+								</th>
+
+							</tr>
+						</thead>
+						<tbody>
+
+							<tr th:each="LOperacion:${MOperaciones}">
+								<td align="center" th:text="${LOperacion.mIdOperaciones}"></td>
+								<td align="left" th:text="${LOperacion.mDescripcion}"></td>
+								<td align="center" th:text="${LOperacion.mCodigo}"></td>
+								<td align="center" th:text="${LOperacion.mCantidad}"></td>
+								<td align="center" th:text="${LOperacion.mImporte}"></td>
+								<td align="center" th:text="${LOperacion.mIgv}"></td>
+								<td align="left" th:text="${LOperacion.mTotal}"></td>
+								<td align="left" th:text="${LOperacion.mRegistro}"></td>
+								<td align="center">
+
+									<a class="btn btn-primary btn-sm" role="button"
+										th:onclick="'cargarVista(\'/edit/'+ ${LOperacion.mIdOperacion}+'\')'">
+										<i class="bi bi-pencil-square"></i>
+									</a>
+
+									<a class="btn btn-warning btn-sm text-white" role="button">
+										<i class="bi bi-eye-fill"></i>
+										</a>
+											
+										<a class="btn btn-danger btn-sm text-white" role="button"
+												th:onclick="'cargarVista(\'/delete/'+ ${LOperacion.mIdOperacion}+'\')'">
+											<i class="bi bi-trash3-fill text-white"></i></a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card-footer">
+					<a href="" class="link-primary">Derechos reservados "Empresa de Construccion Selima S.A."
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

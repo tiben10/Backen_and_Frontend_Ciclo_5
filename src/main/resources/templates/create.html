@@ -1,0 +1,88 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>
+		Registrar de Operaciones
+	</title>
+
+<body>
+	<div id="contenido">
+		<div class="card card-success card-outline mb-4">
+			<div class="card">
+				<div class="card-header">
+					Registrar Operacion
+					<button type="button" class="btn btn-tool dropdown-toggle" data-bs-toggle="dropdown">
+						<i class="bi bi-wrench"></i>
+					</button>
+				</div>
+
+			</div>
+			<div class="card-body">
+				<form th:action="@{/create}" th:object="${mOperacion}" method="post" id="formOperacion" onsubmit="guardarOperacion(event)">
+					<div class="row">
+						<br><br><br><br>
+					<div class="col-md-2">
+						<div class="info-box">
+							<span class="info-box-icon text-bg-success shadow-sm">
+								<i class="bi bi-clipboard2-check text-white">
+							</span>
+							<div class="info-box-content">
+								<span class="info-box-text">
+									Registrar</span>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-5">
+						<div class="form-group">
+							<label>Codigo</label>
+							<input type="text" th:field="*{mCodigo}" 
+							class="form-control" required />
+						</div>
+						<div class="form-group">
+							<label>Descripcion</label>
+							<input type="text" th:field="*{mDescripcion}" class="form-control" />
+						</div>
+						<div class="form-group">
+							<label>Cantidad</label>
+							<input type="text" th:field="*{mCantidad}" 
+							class="form-control" required/>
+						</div>
+						<div class="form-group">
+							<label>Importe</label>
+							<input type="text" 
+							th:field="*{mImporte}"
+							 class="form-control" required/>
+						</div>
+						<div class="form-group">
+							<label>Igv</label>
+							<input type="text" 
+							th:field="*{mIgv}"
+							 class="form-control" required />
+						</div>
+						<div class="form-group">
+							<label>Total</label>
+							<input type="text" th:field="*{mTotal}"
+							 class="form-control" required />
+						</div>
+					</div>
+					<div class="col-md-5">
+						<br>
+						<div class="form-group">
+							<button class="btn btn-success" type="submit">
+								<i class="bi bi-floppy">Guardar</i>
+							</button>
+						</div>
+					</div>
+					</div>
+					<input type="hidden" th:field="*{mIdOperacion}"/>
+				</form>
+			</div>
+			<div class="card-footer">
+				<a href="" class="link-primary">Derechos reservados "Empresa de Construccion Selima S.A."
+				</a>
+			</div>
+		</div>
+	</div>
+</body>
+</head>

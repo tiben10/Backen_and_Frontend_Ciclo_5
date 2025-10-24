@@ -1,0 +1,111 @@
+<html xmlns:th="http://www.thymeleaf.org">
+	
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${Titulo}"></title>
+</head>
+<div id="contenido">
+<div class="card card-primary card-outline mb-4">
+   <div class="card-header">
+     <i data-lte-icon="collapse" class="bi bi-list"></i>
+	 Listado de Usuarios
+	</div>
+		<div class="card-body">
+		<table class="table table-hover table-bordered table-sm">
+			<thead>
+				<tr class="table-info">
+					<th>
+						<center>
+							<strong>
+								Id
+							</strong>
+						</center>
+					</th>
+					<th>
+						<center>
+							<strong>
+								Nombres
+							</strong>
+						</center>
+					</th>
+					<th>
+						<center>
+							<strong>
+								Apellidos
+							</strong>
+						</center>
+					</th>
+					<th>
+						<center>
+							<strong>
+								DNI
+							</strong>
+						</center>
+					</th>
+					<th>
+					   <center>
+					     <strong>
+							 Sexo
+						</strong>
+						</center>
+					</th>
+					
+					<th>
+						<center>
+							<strong>
+								EstadoCivil
+						</strong>
+							</center>
+					</th>
+					
+					<th>
+						<center>
+							<strong>
+								Direccion
+							</strong>
+						</center>
+					</th>
+					<th>
+						<center>
+							<strong>
+								Opciones
+							</strong>
+						</center>
+					</th>
+				</tr>
+			</thead>
+		<tbody>
+			<tr th:each="C : ${usuarios}">
+			
+				<td align="center" th:text="${C.IdUsuario}"></td>
+			<td align="center" th:text="${C.Nombres}"></td>
+			<td align="center" th:text="${C.Apellidos}"></td>
+			<td align="center" th:text="${C.DNI}"></td>
+			<td align="center" th:text="${C.Sexo}"></td>
+			<td align="center" th:text="${C.EstadoCivil}"></td>
+			<td align="center" th:text="${C.Direccion}"></td>
+			<td align="center">
+				<a class="btn btn-primary btn-sm" role="button">
+					<i class="bi bi-pencil-square"></i>
+				</a>
+				<a class="btn btn-warning btn-sm text-white" role="button">
+					<i class="bi bi-eye-fill"></i>
+				<a class="btn btn-danger btn-sm text-white" role="button">
+				  <i class="bi bi-trash3-fill text-white"></i>
+			</td>
+			</tr>
+		</tbody>
+		</table>
+	</div>
+	<div class="card-footer">
+	   Empresa de Inventarios S.A.
+	   <a href=""
+	   class="link-primary">Derechos reservados "Empresa de Inventarios S.A."></a>
+	</div>
+	
+</div>
+
+
+</div>
+</html>
